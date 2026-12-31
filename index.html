@@ -1976,7 +1976,7 @@
       }
 
       function normalizeText(str) {
-        return String(str || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       }
 
       function detectCultureFromText(inputText) {
@@ -1984,7 +1984,7 @@
         if (!norm || norm.length < 2) return null;
         for (const entry of CULTURE_KEYWORDS) {
           for (const kw of entry.keywords) {
-            const escaped = normalizeText(kw).replace(/[.*+?^${}()|[\]\]/g, '\$&');
+            const escaped = normalizeText(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             if (new RegExp(`(^|[^a-z0-9])${escaped}s?([^a-z0-9]|$)`, 'i').test(norm)) return entry.label;
           }
         }
